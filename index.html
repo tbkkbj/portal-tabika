@@ -20,13 +20,13 @@
     #appFrame { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; background: #f5f3ff; }
     #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(160deg, #f5f3ff, #ede9fe); color: #4c1d95; font-weight: 700; font-size: 14px; z-index: 10; transition: opacity 0.25s ease; }
     #loader.hide { opacity: 0; pointer-events: none; }
-    .spin { width: 36px; height: 36px; border: 4px solid #ddd6fe; border-top-color: #7c3aed; border-radius: 50%; animation: rot 0.8s linear infinite; }
-    @keyframes rot { to { transform: rotate(360deg); } }
+    .spin { width: 120px; height: 120px; animation: lompat 1s ease-in-out infinite; }
+@keyframes lompat { 50% { transform: translateY(-12px) scale(1.05); } }
   </style>
 </head>
 <body>
   <div id="loader">
-    <div class="spin"></div>
+    <img class="spin" src="icon-512.png" alt="">
     <div>Membuka Portal TABIKA...</div>
   </div>
 
