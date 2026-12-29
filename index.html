@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal TABIKA</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Portal TABIKA">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f5f3ff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    #appFrame { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; background: #f5f3ff; }
+    #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(160deg, #f5f3ff, #ede9fe); color: #4c1d95; font-weight: 700; font-size: 14px; z-index: 10; transition: opacity 0.25s ease; }
+    #loader.hide { opacity: 0; pointer-events: none; }
+    .spin { width: 36px; height: 36px; border: 4px solid #ddd6fe; border-top-color: #7c3aed; border-radius: 50%; animation: rot 0.8s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spin"></div>
+    <div>Membuka Portal TABIKA...</div>
+  </div>
+
+  <iframe id="appFrame" allow="camera; microphone; geolocation; clipboard-read; clipboard-write" title="Portal TABIKA"></iframe>
+
+  <script>
+    var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyTR41XsyBBWyfNYakaB1b3ST0XQ1K1bLVP3jDTI9B6R9T-V8PvcPU_jOTPrZlu8NyG/exec";
+    var frame = document.getElementById("appFrame");
+    var loader = document.getElementById("loader");
+
+    frame.addEventListener("load", function () {
+      loader.classList.add("hide");
+    });
+    frame.src = GAS_WEB_APP_URL;
+    setTimeout(function () { loader.classList.add("hide"); }, 8000);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
